@@ -1,0 +1,39 @@
+@import url('home.css');
+
+body { padding-top: 80px; }
+
+/* En-tête Hero spécifique */
+#hero {
+    min-height: 50vh;
+    background: linear-gradient(180deg, rgba(0,229,255,0.05) 0%, var(--bg-deep) 100%);
+}
+
+.border-accent {
+    border: 2px solid var(--accent) !important;
+    box-shadow: 0 0 20px var(--accent-glow) !important;
+}
+
+/* Style du Tableau Futuriste */
+.custom-table-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-main);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.02);
+    border-color: var(--border);
+    font-family: var(--font-display);
+}
+
+.table th {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.text-accent { color: var(--accent) !important; }

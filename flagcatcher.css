@@ -1,0 +1,49 @@
+@import url('home.css');
+
+body { padding-top: 80px; }
+
+/* Variables de raccourci depuis home.css */
+.text-accent { color: var(--accent) !important; }
+.text-accent2 { color: var(--accent2) !important; }
+
+/* Bento Grid Layout */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 250px);
+    gap: 20px;
+}
+
+.bento-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.bento-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+/* Positionnement des tuiles */
+.item-main { grid-column: span 2; grid-row: span 2; }
+.item-main img { width: 100%; height: 100%; object-fit: cover; }
+
+.item-action { grid-column: span 2; background: var(--bg-card-alt); border: 1px solid var(--accent-glow); }
+
+.item-info { grid-column: span 1; text-align: center; }
+
+.item-desc { grid-column: span 2; }
+
+/* Responsive : On repasse en colonnes simples sur mobile */
+@media (max-width: 992px) {
+    .bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+    }
+    .item-main, .item-action, .item-info, .item-desc {
+        grid-column: span 1;
+    }
+}

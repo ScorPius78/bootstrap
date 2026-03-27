@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement — Phonexy</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="paiementparkainix.css">
+    <link rel="stylesheet" href="paiementparkainix.js">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a href="home.html"><img src="logopn.png" alt="Logo" width="200" height="60" class="me-2"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+            aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="home.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="quisommesnous.html">Qui sommes-nous ?</a>
+                </li>
+            </ul>
+            <div class="d-flex gap-2 mb-2 mb-lg-0">
+                <a href="login.html?tab=connexion" class="btn-nav-login">Connexion</a>
+                <a href="login.html?tab=inscription" class="btn-nav-register">Inscription</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE PAIEMENT -->
+<main id="paiement-page">
+    <div class="pay-bg">
+        <div class="pay-bg-grid"></div>
+        <div class="pay-bg-glow"></div>
+    </div>
+
+    <div class="container pay-container">
+        <div class="row justify-content-center" style="min-height: 88vh; padding: 3rem 0;">
+
+            <!-- COLONNE GAUCHE : Récapitulatif -->
+            <div class="col-12 col-lg-5 mb-4 mb-lg-0 d-flex flex-column gap-4">
+
+                <!-- En-tête -->
+                <div class="pay-section-label">
+                    <span class="pay-eyebrow">Phonexy</span>
+                    <h1 class="pay-title">Récapitulatif</h1>
+                </div>
+
+                <!-- Article -->
+                <div class="pay-summary-card">
+                    <div class="pay-summary-header">
+                        <span class="pay-summary-tag">🎮 Pass Premium</span>
+                        <span class="pay-summary-badge">Sélectionné</span>
+                    </div>
+                    <div class="pay-summary-body">
+                        <div class="pay-item">
+                            <span class="pay-item-name">Pass Premium Mensuel</span>
+                            <span class="pay-item-price">4,99 €</span>
+                        </div>
+                        <div class="pay-item">
+                            <span class="pay-item-name">Accès à tous les jeux</span>
+                            <span class="pay-item-price">inclus</span>
+                        </div>
+                        <div class="pay-item">
+                            <span class="pay-item-name">Badge exclusif joueur</span>
+                            <span class="pay-item-price">inclus</span>
+                        </div>
+                    </div>
+                    <div class="pay-summary-footer">
+                        <span class="pay-total-label">Total</span>
+                        <span class="pay-total-amount">4,99 €</span>
+                    </div>
+                </div>
+
+                <!-- Sécurité -->
+                <div class="pay-security">
+                    <span class="pay-security-icon">🔒</span>
+                    <span class="pay-security-text">Paiement 100% sécurisé — Vos données ne sont jamais stockées.</span>
+                </div>
+
+            </div>
+
+            <!-- SÉPARATEUR vertical -->
+            <div class="col-lg-1 d-none d-lg-flex justify-content-center">
+                <div class="pay-vdivider"></div>
+            </div>
+
+            <!-- COLONNE DROITE : Formulaire de paiement -->
+            <div class="col-12 col-lg-6">
+                <div class="pay-card">
+
+                    <!-- Onglets méthode de paiement -->
+                    <div class="pay-tabs">
+                        <button class="pay-tab active" id="tab-carte" onclick="switchPayTab('carte')">💳 Carte</button>
+                        <button class="pay-tab" id="tab-paypal" onclick="switchPayTab('paypal')">🅿️ PayPal</button>
+                        <div class="pay-tab-slider" id="pay-slider"></div>
+                    </div>
+
+                    <!-- Formulaire Carte -->
+                    <form class="pay-form" id="form-carte" onsubmit="return false;">
+
+                        <div class="form-group-custom">
+                            <label class="form-label-custom">Nom sur la carte</label>
+                            <input type="text" class="input-custom" placeholder="Jean Dupont" id="cardholder">
+                        </div>
+
+                        <div class="form-group-custom">
+                            <label class="form-label-custom">Numéro de carte</label>
+                            <div class="input-card-wrap">
+                                <input type="text" class="input-custom" placeholder="0000 0000 0000 0000"
+                                    id="cardnumber" maxlength="19" oninput="formatCard(this)">
+                                <span class="card-brand" id="card-brand">💳</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="form-group-custom">
+                                    <label class="form-label-custom">Date d'expiration</label>
+                                    <input type="text" class="input-custom" placeholder="MM/AA"
+                                        id="expiry" maxlength="5" oninput="formatExpiry(this)">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-group-custom">
+                                    <label class="form-label-custom">CVV</label>
+                                    <div class="input-pwd-wrap">
+                                        <input type="password" class="input-custom" placeholder="•••"
+                                            id="cvv" maxlength="4">
+                                        <button type="button" class="pwd-toggle" onclick="togglePwd('cvv', this)">👁</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="remember-label">
+                                <input type="checkbox" class="remember-check"> Sauvegarder cette carte pour mes prochains achats
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-submit" onclick="handlePayment()">
+                            Payer 4,99 €
+                        </button>
+
+                        <p class="pay-legal">En cliquant sur "Payer", vous acceptez nos <a href="#">conditions générales de vente</a>.</p>
+                    </form>
+
+                    <!-- Formulaire PayPal -->
+                    <form class="pay-form" id="form-paypal" onsubmit="return false;" style="display:none;">
+                        <div class="paypal-block text-center">
+                            <div class="paypal-logo">🅿️ PayPal</div>
+                            <p class="paypal-desc">Vous allez être redirigé vers PayPal pour finaliser votre paiement de <strong>4,99 €</strong> en toute sécurité.</p>
+                            <button type="submit" class="btn-submit btn-paypal" onclick="handlePayment()">
+                                Continuer avec PayPal →
+                            </button>
+                        </div>
+                        <p class="pay-legal text-center">En cliquant sur "Continuer", vous acceptez nos <a href="#">conditions générales de vente</a>.</p>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL CONFIRMATION -->
+    <div class="pay-modal-overlay" id="pay-modal" style="display:none;">
+        <div class="pay-modal">
+            <div class="pay-modal-icon">✅</div>
+            <h2 class="pay-modal-title">Paiement réussi !</h2>
+            <p class="pay-modal-text">Votre Pass Premium a bien été activé. Bonne aventure sur Phonexy !</p>
+            <a href="home.html" class="btn-submit" style="text-decoration:none; display:block; text-align:center;">Retour à l'accueil</a>
+        </div>
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="py-4">
+    <div class="container text-center">
+        <p>© 2020 - Phonexy : Raccourcis de jeu</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="paiement.js"></script>
+</body>
+</html>

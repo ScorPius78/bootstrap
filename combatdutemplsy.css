@@ -1,0 +1,419 @@
+/* =====================================================
+   combatdutemplsy.css — Page Combat du Templsy
+   Fichier autonome : contient tout le CSS nécessaire
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:ital,wght@0,300;0,600;1,300&display=swap');
+
+/* =====================================================
+   VARIABLES GLOBALES
+   ===================================================== */
+:root {
+    --bg-deep:      #0b0c10;
+    --bg-card:      #12141a;
+    --bg-card-alt:  #161a24;
+    --accent:       #00e5ff;
+    --accent-glow:  rgba(0, 229, 255, 0.25);
+    --accent2:      #ff3d71;
+    --text-main:    #e8eaf0;
+    --text-muted:   #6c7a96;
+    --border:       rgba(255,255,255,0.07);
+    --radius-lg:    18px;
+    --radius-md:    12px;
+    --font-display: 'Rajdhani', sans-serif;
+    --font-body:    'Exo 2', sans-serif;
+
+    /* Série colors */
+    --s100-color: #e74c3c;
+    --s101-color: #e67e22;
+    --s102-color: #f1c40f;
+    --s103-color: #2ecc71;
+    --s104-color: #3498db;
+    --s105-color: #00e5ff;
+}
+
+/* =====================================================
+   BASE
+   ===================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar {
+    background: rgba(11,12,16,0.92) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1.5rem;
+    position: relative;
+    z-index: 100;
+}
+.navbar .nav-link {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted) !important;
+    transition: color 0.2s;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--accent) !important;
+}
+
+/* =====================================================
+   HERO — pleine largeur avec image en fond
+   ===================================================== */
+#hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 58vh;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.35) saturate(0.7);
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(0deg, var(--bg-deep) 0%, rgba(11,12,16,0.5) 50%, transparent 100%),
+        linear-gradient(90deg, rgba(11,12,16,0.8) 0%, transparent 60%);
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.hero-text {
+    padding-bottom: 3.5rem;
+}
+
+.hero-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    display: block;
+    margin-bottom: 0.9rem;
+}
+
+#hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    color: #fff;
+    letter-spacing: 0.04em;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 60px rgba(255,61,113,0.25);
+}
+
+.accent-word {
+    color: var(--accent2);
+    text-shadow: 0 0 40px rgba(255,61,113,0.5);
+}
+
+.hero-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.8rem;
+    max-width: 440px;
+}
+
+/* ---- Bouton jouer ---- */
+.btn-play {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    padding: 0.72rem 2.2rem;
+    background: var(--accent2);
+    color: #fff;
+    border: none;
+    box-shadow: 0 0 22px rgba(255,61,113,0.45);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-play::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.4s ease;
+}
+
+.btn-play:hover {
+    background: #fff;
+    color: var(--accent2);
+    box-shadow: 0 0 36px rgba(255,61,113,0.65);
+    transform: translateY(-2px);
+}
+
+.btn-play:hover::after { left: 140%; }
+
+/* ---- Status badge ---- */
+.status-badge {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.38em 0.9em;
+    border-radius: 4px;
+    background: rgba(0, 200, 150, 0.12);
+    color: #00c896;
+    border: 1px solid rgba(0,200,150,0.35);
+    display: inline-block;
+}
+
+/* =====================================================
+   SECTION VERSIONS
+   ===================================================== */
+#versions {
+    padding: 4.5rem 0 5rem;
+}
+
+.section-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: #fff;
+    letter-spacing: 0.04em;
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   VERSION BLOCKS (grille de cards)
+   ===================================================== */
+.ver-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.ver-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 48px rgba(0,229,255,0.07);
+}
+
+/* Délais échelonnés */
+.col-12:nth-child(1) .ver-block { animation-delay: 0.05s; }
+.col-12:nth-child(2) .ver-block { animation-delay: 0.11s; }
+.col-12:nth-child(3) .ver-block { animation-delay: 0.17s; }
+.col-12:nth-child(4) .ver-block { animation-delay: 0.23s; }
+.col-12:nth-child(5) .ver-block { animation-delay: 0.29s; }
+.col-12:nth-child(6) .ver-block { animation-delay: 0.35s; }
+
+/* Bloc actif : accent border glow */
+.ver-block-active {
+    border-color: rgba(0,229,255,0.25);
+    box-shadow: 0 0 30px rgba(0,229,255,0.06);
+}
+
+/* ---- Header du bloc ---- */
+.ver-block-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--era-col);
+    background: var(--bg-card-alt);
+}
+
+.ver-block-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--era-col);
+    line-height: 1;
+    min-width: 48px;
+    text-shadow: 0 0 20px color-mix(in srgb, var(--era-col) 40%, transparent);
+}
+
+.ver-block-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    color: #fff;
+    margin: 0;
+    letter-spacing: 0.03em;
+}
+
+.ver-block-period {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.ver-count {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.25em 0.6em;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.badge-active {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 4px;
+    padding: 0.28em 0.7em;
+    margin-left: auto;
+    white-space: nowrap;
+    animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: none; }
+    50%       { box-shadow: 0 0 10px rgba(0,229,255,0.3); }
+}
+
+/* ---- Liste de versions ---- */
+.ver-list {
+    list-style: none;
+    padding: 0.6rem 1.4rem 1rem;
+    margin: 0;
+}
+
+.ver-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.32rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.85rem;
+    transition: background 0.15s;
+    border-radius: 4px;
+}
+
+.ver-item:last-child { border-bottom: none; }
+.ver-item:hover { background: rgba(255,255,255,0.03); padding-left: 0.3rem; }
+
+.ver-item-latest {
+    background: rgba(0,229,255,0.04);
+    border-radius: 5px;
+    padding-left: 0.4rem !important;
+}
+
+.ver-code {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    min-width: 68px;
+    white-space: nowrap;
+}
+
+.ver-date {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.latest-tag {
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 4px;
+    padding: 0.12em 0.5em;
+    margin-left: 0.3rem;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+    background: #080a0e !important;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    color: var(--text-muted) !important;
+}
+footer p { color: var(--text-muted) !important; }
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: #2a2f3e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

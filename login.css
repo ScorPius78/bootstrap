@@ -1,0 +1,390 @@
+/* =====================================================
+   login.css — Page Connexion / Inscription
+   Fichier autonome : contient tout le CSS nécessaire
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:ital,wght@0,300;0,600;1,300&display=swap');
+
+:root {
+    --bg-deep:      #0b0c10;
+    --bg-card:      #12141a;
+    --bg-card-alt:  #161a24;
+    --accent:       #00e5ff;
+    --accent-glow:  rgba(0, 229, 255, 0.25);
+    --accent2:      #ff3d71;
+    --text-main:    #e8eaf0;
+    --text-muted:   #6c7a96;
+    --border:       rgba(255,255,255,0.07);
+    --border-focus: rgba(0,229,255,0.45);
+    --radius-lg:    18px;
+    --radius-md:    12px;
+    --font-display: 'Rajdhani', sans-serif;
+    --font-body:    'Exo 2', sans-serif;
+}
+
+/* =====================================================
+   BASE
+   ===================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main { flex: 1; }
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar {
+    background: rgba(11,12,16,0.92) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1.5rem;
+    position: relative;
+    z-index: 100;
+}
+.navbar .nav-link {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted) !important;
+    transition: color 0.2s;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active { color: var(--accent) !important; }
+
+.btn-nav-login {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.42rem 1.2rem;
+    border-radius: 6px;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline-block;
+    white-space: nowrap;
+}
+.btn-nav-login:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 16px rgba(0,229,255,0.35);
+}
+
+.btn-nav-register {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.42rem 1.2rem;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    background: transparent;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    display: inline-block;
+    white-space: nowrap;
+}
+.btn-nav-register:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* =====================================================
+   BACKGROUND
+   ===================================================== */
+#login-page { position: relative; overflow: hidden; }
+
+.login-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.login-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.018) 60px, rgba(255,255,255,0.018) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.018) 60px, rgba(255,255,255,0.018) 61px);
+}
+
+.login-bg-glow {
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(ellipse, rgba(0,229,255,0.07) 0%, transparent 70%);
+    animation: bgPulse 6s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    50%       { opacity: 1;   transform: translateX(-50%) scale(1.12); }
+}
+
+.login-container { position: relative; z-index: 1; }
+
+/* =====================================================
+   LOGIN CARD
+   ===================================================== */
+.login-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,229,255,0.06), 0 32px 80px rgba(0,0,0,0.5);
+    animation: fadeUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-card-head {
+    padding: 2rem 2rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card-alt);
+}
+
+.login-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    text-shadow: 0 0 30px var(--accent-glow);
+    display: block;
+}
+
+.login-tagline {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0.3rem 0 0;
+}
+
+/* =====================================================
+   ONGLETS
+   ===================================================== */
+.login-tabs {
+    display: flex;
+    position: relative;
+    background: var(--bg-card-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+}
+
+.login-tab {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    position: relative;
+    z-index: 1;
+}
+.login-tab:hover { color: var(--text-main); }
+.login-tab.active { color: var(--accent); }
+
+/* Slider animé */
+.login-tab-slider {
+    position: absolute;
+    bottom: 0;
+    height: 2px;
+    width: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    left: 0;
+}
+
+/* =====================================================
+   FORMULAIRES
+   ===================================================== */
+.login-form {
+    padding: 1.8rem 2rem 2rem;
+}
+
+.form-group-custom {
+    margin-bottom: 1.2rem;
+}
+
+.form-label-custom {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.input-custom {
+    width: 100%;
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-custom::placeholder { color: var(--text-muted); opacity: 0.6; }
+.input-custom:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(0,229,255,0.08);
+}
+
+/* ---- Champ mot de passe avec bouton toggle ---- */
+.input-pwd-wrap {
+    position: relative;
+}
+.input-pwd-wrap .input-custom {
+    padding-right: 3rem;
+}
+.pwd-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    padding: 0;
+    line-height: 1;
+}
+.pwd-toggle:hover { opacity: 1; }
+
+/* ---- Se souvenir / mot de passe oublié ---- */
+.remember-label {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.remember-check {
+    accent-color: var(--accent);
+    width: 14px;
+    height: 14px;
+}
+
+.forgot-link {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+.forgot-link:hover { opacity: 1; }
+
+/* ---- Bouton submit ---- */
+.btn-submit {
+    width: 100%;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 8px;
+    padding: 0.8rem;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(0,229,255,0.35);
+    transition: all 0.25s ease;
+    margin-bottom: 1.2rem;
+    position: relative;
+    overflow: hidden;
+}
+.btn-submit::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: left 0.4s ease;
+}
+.btn-submit:hover {
+    background: #fff;
+    box-shadow: 0 0 36px rgba(0,229,255,0.55);
+    transform: translateY(-2px);
+}
+.btn-submit:hover::after { left: 140%; }
+
+/* ---- Texte switch ---- */
+.switch-text {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 0;
+}
+.switch-text a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+.switch-text a:hover { text-decoration: underline; }
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+    background: #080a0e !important;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    color: var(--text-muted) !important;
+}
+footer p { color: var(--text-muted) !important; }
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: #2a2f3e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }

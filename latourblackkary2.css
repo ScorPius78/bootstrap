@@ -1,0 +1,424 @@
+/* =====================================================
+   latourblackkary2.css — Page La Tour Blackkary 2
+   Fichier autonome : contient tout le CSS nécessaire
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:ital,wght@0,300;0,600;1,300&display=swap');
+
+/* =====================================================
+   VARIABLES GLOBALES
+   ===================================================== */
+:root {
+    --bg-deep:      #0b0c10;
+    --bg-card:      #12141a;
+    --bg-card-alt:  #161a24;
+    --accent:       #00e5ff;
+    --accent-glow:  rgba(0, 229, 255, 0.25);
+    --accent2:      #ff3d71;
+    --text-main:    #e8eaf0;
+    --text-muted:   #6c7a96;
+    --border:       rgba(255,255,255,0.07);
+    --radius-lg:    18px;
+    --radius-md:    12px;
+    --font-display: 'Rajdhani', sans-serif;
+    --font-body:    'Exo 2', sans-serif;
+
+    /* Phase colors */
+    --ph1-color:  #9b59b6;
+    --ph1a-color: #3498db;
+    --ph2-color:  #1abc9c;
+    --ph4-color:  #00e5ff;
+}
+
+/* =====================================================
+   BASE
+   ===================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.navbar {
+    background: rgba(11,12,16,0.92) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1.5rem;
+}
+.navbar .nav-link {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted) !important;
+    transition: color 0.2s;
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--accent) !important;
+}
+
+/* =====================================================
+   HERO — image droite, texte gauche
+   ===================================================== */
+#hero {
+    background:
+        radial-gradient(ellipse 60% 80% at 10% 50%, rgba(0,229,255,0.05) 0%, transparent 70%),
+        var(--bg-deep);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.hero-text { animation: fadeUp 0.7s ease forwards; opacity: 0; }
+
+.hero-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 1rem;
+}
+
+#hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5.5vw, 5rem);
+    line-height: 1.05;
+    color: #fff;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.2rem;
+}
+
+.accent-num {
+    color: var(--accent);
+    text-shadow: 0 0 40px var(--accent-glow);
+    font-size: 1.2em;
+}
+
+.hero-desc {
+    color: var(--text-muted);
+    font-size: 0.97rem;
+    line-height: 1.75;
+    margin-bottom: 1.8rem;
+    max-width: 380px;
+}
+
+/* ---- Bouton jouer ---- */
+.btn-play {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 6px;
+    padding: 0.7rem 2.2rem;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    box-shadow: 0 0 22px rgba(0,229,255,0.38);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+.btn-play::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    transition: left 0.4s ease;
+}
+.btn-play:hover {
+    background: #fff;
+    box-shadow: 0 0 36px rgba(0,229,255,0.6);
+    transform: translateY(-2px);
+    color: #000;
+}
+.btn-play:hover::after { left: 140%; }
+
+/* ---- Status badge ---- */
+.status-badge {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.38em 0.9em;
+    border-radius: 4px;
+    background: rgba(0, 200, 150, 0.12);
+    color: #00c896;
+    border: 1px solid rgba(0,200,150,0.35);
+    display: inline-block;
+}
+
+/* ---- Image héro ---- */
+.hero-img-col {
+    animation: fadeUp 0.8s 0.15s ease forwards;
+    opacity: 0;
+}
+
+.hero-img-wrapper {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.hero-img {
+    width: 100%;
+    display: block;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 60px rgba(0,229,255,0.10), 0 24px 60px rgba(0,0,0,0.6);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.hero-img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 80px rgba(0,229,255,0.18), 0 28px 70px rgba(0,0,0,0.7);
+}
+
+.hero-img-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(var(--radius-lg) + 2px);
+    background: linear-gradient(135deg, var(--accent), transparent 50%, var(--ph1-color));
+    z-index: -1;
+    opacity: 0.3;
+    animation: borderPulse 3.5s ease-in-out infinite;
+}
+
+@keyframes borderPulse {
+    0%, 100% { opacity: 0.15; }
+    50%       { opacity: 0.45; }
+}
+
+/* =====================================================
+   SECTION VERSIONS
+   ===================================================== */
+#versions {
+    padding: 4.5rem 0 5rem;
+}
+
+.section-eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: #fff;
+    letter-spacing: 0.04em;
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   PHASES BAR
+   ===================================================== */
+.phase-pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--ph-color);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadeUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.phases-bar .col-6:nth-child(1) .phase-pill { animation-delay: 0.05s; }
+.phases-bar .col-6:nth-child(2) .phase-pill { animation-delay: 0.12s; }
+.phases-bar .col-6:nth-child(3) .phase-pill { animation-delay: 0.19s; }
+.phases-bar .col-6:nth-child(4) .phase-pill { animation-delay: 0.26s; }
+
+.phase-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,229,255,0.07);
+}
+
+.phase-pill-active {
+    border-color: var(--ph-color);
+    box-shadow: 0 0 20px rgba(0,229,255,0.08);
+}
+
+.phase-code {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--ph-color);
+    letter-spacing: 0.05em;
+    line-height: 1;
+}
+
+.phase-name {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.04em;
+}
+
+.phase-dates {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* =====================================================
+   TABLEAU DES VERSIONS
+   ===================================================== */
+.ver-table-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    animation: fadeUp 0.7s 0.3s ease forwards;
+    opacity: 0;
+}
+
+.ver-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.ver-table thead tr {
+    background: var(--bg-card-alt);
+    border-bottom: 1px solid var(--border);
+}
+
+.ver-table thead th {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 0.85rem 1.4rem;
+    font-weight: 600;
+    border: none;
+}
+
+.ver-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.15s;
+}
+
+.ver-table tbody tr:last-child { border-bottom: none; }
+
+.ver-table tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+/* ---- Séparateur de phase ---- */
+.phase-separator td {
+    padding: 0.6rem 1.4rem 0.3rem;
+    background: rgba(255,255,255,0.025);
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.phase-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* ---- Cellules ---- */
+.ver-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    padding: 0.6rem 1.4rem;
+    white-space: nowrap;
+}
+
+.ver-phase {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    padding: 0.6rem 1rem;
+}
+
+.ver-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+    padding: 0.6rem 1rem;
+    white-space: nowrap;
+}
+
+.ver-na {
+    font-style: italic;
+    opacity: 0.45;
+}
+
+/* ---- Ligne "dernière version" ---- */
+.ver-row-latest {
+    background: rgba(0,229,255,0.04) !important;
+}
+
+.ver-row-latest td { padding-top: 0.65rem; padding-bottom: 0.65rem; }
+
+.latest-tag {
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.25);
+    border-radius: 4px;
+    padding: 0.15em 0.55em;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+footer {
+    background: #080a0e !important;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    color: var(--text-muted) !important;
+}
+footer p { color: var(--text-muted) !important; }
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: #2a2f3e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

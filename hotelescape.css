@@ -1,0 +1,64 @@
+@import url('home.css');
+
+body { padding-top: 90px; }
+
+/* Utilisation des couleurs de ton thème */
+.text-accent { color: var(--accent) !important; }
+.text-accent2 { color: var(--accent2) !important; }
+
+/* Design de la Timeline */
+.timeline-wrapper {
+    border-left: 2px solid var(--border);
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.timeline-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.timeline-box::before {
+    content: '';
+    position: absolute;
+    left: -32px;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    background: var(--border);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.timeline-box:hover {
+    border-color: var(--accent2);
+    transform: scale(1.02);
+}
+
+.timeline-box.beta:hover {
+    border-color: var(--accent);
+}
+
+.timeline-box.beta::before { background: var(--accent); }
+.timeline-box:not(.beta)::before { background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
+
+.date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-family: var(--font-display);
+}
+
+.v-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Hero spécifique */
+#hero {
+    background: radial-gradient(circle at center, rgba(255, 61, 113, 0.05) 0%, var(--bg-deep) 100%);
+}

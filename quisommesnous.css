@@ -1,0 +1,58 @@
+@import url('home.css');
+
+body { padding-top: 80px; }
+
+/* Box de texte principal avec effet Glassmorphism */
+.main-text-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    line-height: 1.8;
+}
+
+/* Cartes de valeurs */
+.value-card {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+}
+
+.value-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-10px);
+}
+
+.icon-circle {
+    font-size: 2.5rem;
+    background: rgba(255, 61, 113, 0.1);
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+/* Grille de stats */
+.stats-grid {
+    background: var(--bg-card);
+    border: 1px solid var(--accent-glow);
+    border-radius: var(--radius-lg);
+}
+
+.border-end-custom {
+    border-right: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .border-end-custom { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 15px; margin-bottom: 15px; }
+}
+
+/* Couleurs variables */
+.text-accent { color: var(--accent) !important; }
+.text-accent2 { color: var(--accent2) !important; }
+
+#hero {
+    min-height: 40vh;
+    background: linear-gradient(to bottom, rgba(0, 229, 255, 0.05), transparent);
+}

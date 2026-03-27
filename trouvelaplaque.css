@@ -1,0 +1,43 @@
+/* IMPORTATION DU THEME PHONEXY */
+@import url('home.css');
+
+/* AJUSTEMENTS SPECIFIQUES A LA PAGE DU JEU */
+
+body {
+    padding-top: 100px; /* Espace pour la navbar fixe */
+}
+
+/* Style des cartes de version */
+.version-card {
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+}
+
+.version-card:hover {
+    border-color: var(--accent2);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 61, 113, 0.15);
+}
+
+.text-accent { color: var(--accent) !important; }
+.text-accent2 { color: var(--accent2) !important; }
+
+/* Style des items bêta */
+.beta-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: border-color 0.3s;
+}
+
+.beta-item:hover {
+    border-color: var(--accent);
+}
+
+/* Animation de l'en-tête */
+#hero {
+    min-height: 30vh;
+    margin-bottom: 2rem;
+}

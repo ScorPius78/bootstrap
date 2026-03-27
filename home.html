@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site du jeu vidéo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Exo+2:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <img src="logopn.png" alt="Logo" width="200" height="60" class="me-2">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="home.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="quisommesnous.html">Qui sommes-nous ?</a>
+        </li>
+      </ul>
+      <!-- BOUTONS CONNEXION / INSCRIPTION -->
+      <div class="d-flex gap-2 mb-2 mb-lg-0">
+        <a href="login.html?tab=connexion" class="btn-nav-login">Connexion</a>
+        <a href="login.html?tab=inscription" class="btn-nav-register">Inscription</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+    <main>
+        <section id="hero" class="d-flex align-items-center">
+            <div class="container text-center">
+                <h1 class="display-4 fw-bold">Home : Catégorie jeux</h1>
+                <p class="lead">Bienvenue chez Phonexy</p>
+            </div>
+        </section>
+
+        <section id="contenu" class="py-5">
+            <div class="container">
+
+                <!-- JEU 1 : PARKAINIX -->
+                <div class="row align-items-center mb-5 section-item">
+                    <div class="col-12 col-md-6 mb-4 mb-md-0">
+                        <img src="parkainix.png" class="img-fluid rounded shadow-lg" alt="Parkainix">
+                    </div>
+                    <div class="col-12 col-md-6 ps-md-5">
+                        <h2 class="h1 mb-3">Parkainix <span class="badge bg-success">En ligne</span></h2>
+                        <p class="text-muted">
+                            Parkainix est un jeu avec des rôles en style RP. Cela se passe dans 4 villes réparties dans une île, avec des activités, des établissements publics / privés, et des métiers. Jouez dès maintenant sur la version 4.12 en cliquant sur le bouton ci-dessous.
+                        </p>
+                        <a href="parkainix.html" class="btn btn-primary btn-lg custom-btn">Page du jeu</a>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 2 : LA TOUR BLACKKARY -->
+                <div class="row align-items-center flex-md-row-reverse mb-5 section-item">
+                    <div class="col-12 col-md-6 mb-4 mb-md-0">
+                        <img src="ltb.png" class="img-fluid rounded-4 shadow" alt="La Tour Blackkary">
+                    </div>
+                    <div class="col-12 col-md-6 pe-md-5">
+                        <span class="badge bg-success mb-2">En ligne</span>
+                        <h2 class="h1 mb-3">La Tour Blackkary</h2>
+                        <p class="text-muted">La Tour Blackkary est un jeu de parcours conçu pour la difficulté. Le jeu se compose d'une tour dont vous commencez l'ascension par le bas, en franchissant les obstacles sur le chemin pour atteindre le sommet.</p>
+                        <a href="latourblackkary.html" class="btn btn-outline-primary btn-lg custom-btn">Page du jeu</a>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 3 : COMBAT DU TEMPLSY -->
+                <div class="row justify-content-center mb-5 section-item">
+                    <div class="col-12 col-md-8">
+                        <div class="card shadow-lg border-0">
+                            <img src="combat-du-templsy.png" class="card-img-top" alt="Combat du Templsy" style="max-height:320px; object-fit:cover;">
+                            <div class="card-body text-center p-4">
+                                <h2 class="card-title h2 mb-2">Combat du Templsy <span class="badge bg-success">En ligne</span></h2>
+                                <p class="card-text text-muted mb-4">Combattez-vous dans différentes maps en 5 minutes. Lequel de vous deux va dominer ?</p>
+                                <a href="combatdutemplsy.html" class="btn btn-danger btn-lg custom-btn">Page du jeu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 4 : LA TOUR BLACKKARY 2 -->
+                <div class="row align-items-stretch mb-5 section-item">
+                    <div class="col-12 col-md-5 mb-4 mb-md-0">
+                        <img src="ltb2.png" class="img-fluid h-100 rounded-3 shadow" style="object-fit:cover; width:100%;" alt="La Tour Blackkary 2">
+                    </div>
+                    <div class="col-12 col-md-7 d-flex flex-column justify-content-center ps-md-4">
+                        <h2 class="h1 mb-3">La Tour Blackkary 2 <span class="badge bg-success fs-6">En ligne</span></h2>
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item border-0 ps-0 text-muted">🏗️ Jeu de parcours vertical</li>
+                            <li class="list-group-item border-0 ps-0 text-muted">⚠️ Difficulté accrue par rapport au premier opus</li>
+                            <li class="list-group-item border-0 ps-0 text-muted">🏆 Atteignez le sommet de la tour</li>
+                        </ul>
+                        <div>
+                            <a href="latourblackkary2.html" class="btn btn-primary btn-lg custom-btn">Page du jeu</a>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 5 : HÉROS TYCOON (hors ligne) -->
+                <div class="row mb-5 section-item">
+                    <div class="col-12">
+                        <div class="card mb-3 border-secondary shadow-sm opacity-75">
+                            <div class="row g-0 align-items-center">
+                                <div class="col-md-4">
+                                    <img src="Héros-tycoon.png" class="img-fluid rounded-start" alt="Héros Tycoon">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <h2 class="card-title h3">Héros Tycoon <span class="badge rounded-pill bg-danger">Hors ligne</span></h2>
+                                        <p class="card-text text-muted">Ce jeu est actuellement indisponible. Revenez plus tard pour en savoir plus !</p>
+                                        <p class="card-text"><small class="text-danger"><em>⛔ Jeu temporairement hors ligne</em></small></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 6 : TROUVE LA PLAQUE -->
+                <div class="row align-items-center mb-5 section-item">
+                    <div class="col-12 col-md-6 order-md-2 mb-4 mb-md-0">
+                        <img src="Trouvelaplaque.png" class="img-fluid rounded-pill shadow" alt="Trouve la Plaque">
+                    </div>
+                    <div class="col-12 col-md-6 order-md-1">
+                        <span class="badge bg-success mb-2">En ligne</span>
+                        <h2 class="display-6 fw-bold mb-3">Trouve la Plaque</h2>
+                        <p class="text-muted">Ne tombez pas, et passez les niveaux. Chaque plaque est une nouvelle épreuve d'équilibre et de réflexes !</p>
+                        <a href="trouvelaplaque.html" class="btn btn-success btn-lg custom-btn mt-2">Page du jeu</a>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 7 : SPEEDLIGNE -->
+                <div class="position-relative mb-5 section-item rounded-4 overflow-hidden shadow-lg" style="min-height:280px;">
+                    <img src="speedligne.png" class="w-100 h-100" style="object-fit:cover; position:absolute; top:0; left:0; filter:brightness(0.4);" alt="SpeedLigne">
+                    <div class="position-relative d-flex flex-column justify-content-center align-items-start p-5" style="min-height:280px;">
+                        <span class="badge bg-success mb-3 fs-6">En ligne</span>
+                        <h2 class="display-5 fw-bold text-white mb-3">SpeedLigne</h2>
+                        <p class="text-white-50 mb-4" style="max-width:500px;">Jeu de vitesse de parcours, avec des difficultés notées grâce à des zones de couleur. Le but ? Aller au bout.</p>
+                        <a href="SpeedLigne.html" class="btn btn-warning btn-lg custom-btn fw-bold">Page du jeu</a>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 8 : HÔTEL ESCAPE -->
+                <div class="row justify-content-center mb-5 section-item">
+                    <div class="col-12 col-md-10">
+                        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                            <div class="row g-0">
+                                <div class="col-md-6 d-flex align-items-center bg-dark p-4">
+                                    <img src="hotelescape.png" class="img-fluid rounded-3" alt="Hôtel Escape">
+                                </div>
+                                <div class="col-md-6 d-flex flex-column justify-content-center p-5">
+                                    <h2 class="h2 fw-bold mb-1">Hôtel Escape</h2>
+                                    <span class="badge bg-success mb-3 w-auto" style="width:fit-content!important;">En ligne</span>
+                                    <p class="text-muted mb-4">Échappez-vous de l'Hôtel en résolvant des énigmes qui vous permettront d'avancer dans les niveaux. Chaque pièce cache un secret.</p>
+                                    <a href="hotelescape.html" class="btn btn-dark btn-lg custom-btn">Page du jeu</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 9 : FLAG CATCHER -->
+                <div class="row mb-5 section-item g-4">
+                    <div class="col-12 col-md-5">
+                        <img src="Flag-catcher.png" class="img-fluid rounded-3 shadow" alt="Flag Catcher">
+                    </div>
+                    <div class="col-12 col-md-4 d-flex flex-column justify-content-center">
+                        <h2 class="h2 fw-bold mb-2">Flag Catcher <span class="badge bg-success">En ligne</span></h2>
+                        <p class="text-muted">Jeu d'attrape-drapeaux en 2 équipes. Attrapez le drapeau adverse et ramenez-le dans votre camp sans vous faire intercepter !</p>
+                    </div>
+                    <div class="col-12 col-md-3 d-flex flex-column justify-content-center align-items-center gap-3">
+                        <div class="text-center p-3 border rounded-3 w-100">
+                            <div class="fw-bold fs-5">👥 2 équipes</div>
+                        </div>
+                        <div class="text-center p-3 border rounded-3 w-100">
+                            <div class="fw-bold fs-5">🚩 Capture de drapeau</div>
+                        </div>
+                        <a href="flagcatcher.html" class="btn btn-primary btn-lg custom-btn w-100">Page du jeu</a>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 10 : LA TOUR BLACKKARY 3 -->
+                <div class="row align-items-center mb-5 section-item">
+                    <div class="col-12 col-md-6 mb-4 mb-md-0">
+                        <img src="ltb3.png" class="img-fluid rounded shadow-lg" alt="La Tour Blackkary 3">
+                    </div>
+                    <div class="col-12 col-md-6 ps-md-4">
+                        <h2 class="h1 mb-3">La Tour Blackkary 3 <span class="badge bg-success">En ligne</span></h2>
+                        <div class="accordion accordion-flush mb-4" id="ltb3Accordion">
+                            <div class="accordion-item border rounded mb-2">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#ltb3Info">
+                                        📖 En savoir plus
+                                    </button>
+                                </h2>
+                                <div id="ltb3Info" class="accordion-collapse collapse" data-bs-parent="#ltb3Accordion">
+                                    <div class="accordion-body text-muted">
+                                        La Tour Blackkary 3 est un jeu de parcours conçu pour la difficulté. Le jeu se compose d'une tour dont vous commencez l'ascension par le bas, le but est de monter en franchissant les obstacles pour atteindre le sommet.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="latourblackkary3.html" class="btn btn-primary btn-lg custom-btn">Page du jeu</a>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <!-- JEU 11 : TROUVE LA PLAQUE M.E -->
+                <div class="row justify-content-center mb-5 section-item">
+                    <div class="col-12 col-md-8">
+                        <div class="card shadow border-0 rounded-4 overflow-hidden">
+                            <div class="position-relative">
+                                <img src="Trouvelaplaqueme.png" class="card-img-top" alt="Trouve la Plaque M.E" style="max-height:300px; object-fit:cover;">
+                                <span class="position-absolute top-0 end-0 badge bg-warning text-dark m-3 fs-6">🏔️ Mountains Edition</span>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h2 class="card-title h3 mb-0">Trouve la Plaque M.E</h2>
+                                    <span class="badge bg-success">En ligne</span>
+                                </div>
+                                <p class="card-text text-muted mb-4">Ne tombez pas, et passez les niveaux — dans l'édition spéciale Montagnes. Un nouveau défi dans un environnement enneigé !</p>
+                                <a href="trouvelaplaqueme.html" class="btn btn-primary btn-lg custom-btn">Page du jeu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2020 - Phonexy : Raccourcis de jeu</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

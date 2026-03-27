@@ -1,0 +1,41 @@
+@import url('home.css');
+
+body { padding-top: 100px; }
+
+.text-accent { color: var(--accent) !important; }
+.text-accent2 { color: var(--accent2) !important; }
+
+/* Style Terminal */
+.terminal-container {
+    background: #050608;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.v-row {
+    transition: background 0.2s;
+}
+
+.v-row:hover {
+    background: rgba(0, 229, 255, 0.05);
+    color: var(--accent);
+}
+
+.v-code { font-weight: 700; color: var(--text-main); }
+.v-date { color: var(--text-muted); }
+
+.border-accent {
+    border: 2px solid var(--accent) !important;
+    box-shadow: 0 0 15px var(--accent-glow) !important;
+}
+
+/* Hero background spécifique */
+#hero {
+    background: radial-gradient(circle at top, rgba(0,229,255,0.08) 0%, var(--bg-deep) 70%);
+}
